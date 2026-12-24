@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Felices Fiestas! — Tarjeta Navideña</title>
+  <meta name="description" content="Que esta Navidad llene tu hogar de paz, abrazos sinceros, risas compartidas y mucha esperanza." />
+  <meta property="og:title" content="¡Felices Fiestas! — Tarjeta Navideña" />
+  <meta property="og:description" content="Que esta Navidad llene tu hogar de paz, abrazos sinceros, risas compartidas y mucha esperanza." />
+  <meta property="og:type" content="website" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background: radial-gradient(ellipse at top, #132a46 0%, #091526 55%, #040911 100%);
+      overflow-x: hidden;
+    }
+    @keyframes starPulse {
+      0%, 100% {
+        filter: drop-shadow(0 0 8px rgba(255, 223, 107, 0.9)) drop-shadow(0 0 20px rgba(255, 185, 40, 0.7));
+        transform: scale(1);
+      }
+      50% {
+        filter: drop-shadow(0 0 14px rgba(255, 240, 150, 1)) drop-shadow(0 0 32px rgba(255, 195, 50, 0.95));
+        transform: scale(1.07);
+      }
+    }
+    .star-glow { transform-origin: 200px 44px; animation: starPulse 3s ease-in-out infinite; }
+    .star-off { animation: none; filter: none; opacity: 0.45; }
+    @keyframes twinkleGentle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.85); } }
+    @keyframes twinkleParty { 0%, 100% { opacity: 1; transform: scale(1.15); } 45% { opacity: 0.15; transform: scale(0.75); } }
+    .bulb { transform-box: fill-box; transform-origin: center; transition: opacity 0.4s ease, filter 0.4s ease; }
+    .mode-gentle .bulb { animation: twinkleGentle var(--dur, 2.4s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+    .mode-party .bulb { animation: twinkleParty var(--fast-dur, 0.75s) ease-in-out infinite; animation-delay: var(--fast-delay, 0s); }
+    .mode-steady .bulb { animation: none; opacity: 1; }
+    .mode-off .bulb { animation: none; opacity: 0.22; filter: none !important; }
+    @keyframes riverShimmer { 0%, 100% { opacity: 0.35; transform: translateX(0); } 50% { opacity: 0.85; transform: translateX(6px); } }
+    .river-glint { animation: riverShimmer 3.5s ease-in-out infinite; }
+    #santaClausGroup { transform: translate(0px, 0px) rotate(0deg); transform-origin: 245px 255px; transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    #santaClausGroup.santa-peeking { transform: translate(48px, -10px) rotate(12deg); }
+    @keyframes santaWave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-28deg); } }
+    #santaClausGroup.santa-peeking #santaHand { transform-origin: 274px 232px; animation: santaWave 0.65s ease-in-out infinite; }
+    .gift-lid { transform-box: fill-box; transform-origin: center; transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .presents-opened .gift-lid-left { transform: translate(-10px, -16px) rotate(-26deg); }
+    .presents-opened .gift-lid-right { transform: translate(10px, -16px) rotate(26deg); }
+    .toy-pop { opacity: 0; transform: translateY(14px) scale(0.4); transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease; }
+    .presents-opened .toy-pop { opacity: 1; transform: translateY(0) scale(1); }
+    .presents-opened .toy-delay-1 { transition-delay: 0.12s; }
+    .presents-opened .toy-delay-2 { transition-delay: 0.24s; }
+    @keyframes toyBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .presents-opened .toy-float { animation: toyBob 2s ease-in-out infinite; animation-delay: 0.8s; }
+    @keyframes trainCrossBehindTree {
+      0% { transform: translateX(-460px); opacity: 0; }
+      8% { opacity: 1; }
+      92% { opacity: 1; }
+      100% { transform: translateX(680px); opacity: 0; }
+    }
+    #jorgeWishTrainGroup { transform: translateX(-460px); opacity: 0; cursor: pointer; }
+    #jorgeWishTrainGroup.train-running { animation: trainCrossBehindTree 11s linear infinite; }
+    @keyframes trainChug { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-1.6px); } }
+    #jorgeWishTrainGroup.train-running #trainBodyWrapper { animation: trainChug 0.42s ease-in-out infinite; }
+    @keyframes steamPuffRise { 0% { opacity: 0.85; transform: translate(0px, 0px) scale(0.5); } 100% { opacity: 0; transform: translate(-26px, -36px) scale(1.7); } }
+    .train-steam-1 { animation: steamPuffRise 1.5s ease-out infinite; }
+    .train-steam-2 { animation: steamPuffRise 1.5s ease-out infinite 0.5s; }
+    .train-steam-3 { animation: steamPuffRise 1.5s ease-out infinite 1s; }
+    @keyframes headlightPulse { 0%, 100% { opacity: 0.65; } 50% { opacity: 0.95; } }
+    .train-headlight-beam { animation: headlightPulse 1.6s ease-in-out infinite; }
+    @keyframes floatWishOrb {
+      0% { opacity: 0; transform: translateY(0px) scale(0.6); }
+      15% { opacity: 1; transform: translateY(-22px) scale(1); }
+      80% { opacity: 1; transform: translateY(-155px) scale(1.04); }
+      100% { opacity: 0; transform: translateY(-205px) scale(0.85); }
+    }
+    .wish-orb-floating { animation: floatWishOrb 4.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; pointer-events: none; }
+    @keyframes santaSleighFly {
+      0% { transform: translate(-360px, 32px) rotate(-7deg) scale(0.86); opacity: 0; }
+      10% { opacity: 1; }
+      48% { transform: translate(170px, -18px) rotate(-2deg) scale(1); opacity: 1; }
+      88% { opacity: 1; }
+      100% { transform: translate(670px, -48px) rotate(4deg) scale(0.88); opacity: 0; }
+    }
+    #flyingSantaSleighGroup { transform: translate(-360px, 32px); opacity: 0; pointer-events: none; }
+    #flyingSantaSleighGroup.sleigh-flying { animation: santaSleighFly 9.5s cubic-bezier(0.42, 0.05, 0.58, 0.95) infinite; }
+    @keyframes reindeerGallop { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-4px) rotate(-4deg); } }
+    #flyingSantaSleighGroup.sleigh-flying .reindeer-lead { transform-box: fill-box; transform-origin: center; animation: reindeerGallop 0.45s ease-in-out infinite; }
+    #flyingSantaSleighGroup.sleigh-flying .reindeer-back { transform-box: fill-box; transform-origin: center; animation: reindeerGallop 0.45s ease-in-out infinite 0.18s; }
+    @keyframes rudolphNoseGlow { 0%, 100% { opacity: 0.85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.35); } }
+    .rudolph-nose { transform-box: fill-box; transform-origin: center; animation: rudolphNoseGlow 0.9s ease-in-out infinite; }
+    @keyframes magicDustTwinkle { 0%, 100% { opacity: 0.25; transform: scale(0.7); } 50% { opacity: 1; transform: scale(1.25); } }
+    .sleigh-dust-1 { transform-box: fill-box; transform-origin: center; animation: magicDustTwinkle 1.1s ease-in-out infinite; }
+    .sleigh-dust-2 { transform-box: fill-box; transform-origin: center; animation: magicDustTwinkle 1.1s ease-in-out infinite 0.35s; }
+    .sleigh-dust-3 { transform-box: fill-box; transform-origin: center; animation: magicDustTwinkle 1.1s ease-in-out infinite 0.7s; }
+    .line-conductor-base { transition: stroke 0.45s ease, opacity 0.45s ease; }
+    .line-current-pulse { opacity: 0; stroke-dasharray: 12 28; transition: opacity 0.4s ease; }
+    @keyframes currentFlowPulse { from { stroke-dashoffset: 80; } to { stroke-dashoffset: 0; } }
+    #powerLineGridGroup.grid-energized .line-conductor-base { stroke: #38bdf8; opacity: 0.72; }
+    #powerLineGridGroup.grid-energized .line-current-pulse { opacity: 0.95; animation: currentFlowPulse 1.35s linear infinite; }
+    #powerLineGridGroup.grid-energized .insulator-glow { opacity: 0.9; filter: drop-shadow(0 0 6px #38bdf8); }
+    .insulator-glow { opacity: 0.12; transition: opacity 0.4s ease, filter 0.4s ease; }
+    #christmasTreeSvg.recloser-dip #lightsContainer { opacity: 0.18; transition: opacity 0.18s ease; }
+    #christmasTreeSvg.recloser-dip #treeStar { opacity: 0.3; filter: none; animation: none; }
+    .recloser-arc-flash { opacity: 0; pointer-events: none; transform-box: fill-box; transform-origin: center; }
+    @keyframes arcFlashBurst { 0% { opacity: 0; transform: scale(0.5); } 18% { opacity: 1; transform: scale(1.22); } 40% { opacity: 0.3; transform: scale(0.95); } 62% { opacity: 0.95; transform: scale(1.12); } 100% { opacity: 0; transform: scale(0.7); } }
+    #recloserPoleGroup.recloser-open .recloser-arc-flash { animation: arcFlashBurst 0.85s ease-out forwards; }
+    @keyframes ledBlinkFast { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.85); } }
+    .recloser-status-led { transform-box: fill-box; transform-origin: center; }
+    #recloserPoleGroup.recloser-open .recloser-status-led, #recloserPoleGroup.recloser-reclosing .recloser-status-led { animation: ledBlinkFast 0.45s ease-in-out infinite; }
+    #protectionShieldGroup { opacity: 0; pointer-events: none; transition: opacity 0.5s ease; }
+    #protectionShieldGroup.protection-active { opacity: 1; }
+    @keyframes shieldOrbitRotate { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -120; } }
+    #protectionShieldGroup.protection-active .shield-dome-ring { animation: shieldOrbitRotate 6s linear infinite; }
+    @keyframes shieldRadarPulse { 0% { opacity: 0.72; transform: scale(0.9); } 100% { opacity: 0; transform: scale(1.14); } }
+    #protectionShieldGroup.protection-active .shield-radar-wave { transform-box: fill-box; transform-origin: center; animation: shieldRadarPulse 2.4s ease-out infinite; }
+    @keyframes arresterGlowPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+    #protectionShieldGroup.protection-active .arrester-ring { animation: arresterGlowPulse 1.5s ease-in-out infinite; }
+    .glass-card {
+      background: rgba(15, 29, 48, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+    .gold-text-shadow { text-shadow: 0 2px 18px rgba(251, 191, 36, 0.38); }
+  </style>
+</head>
+<body class="min-h-screen text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-slate-950 relative flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8">
+  <canvas id="snowCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+  <div class="fixed inset-0 pointer-events-none z-0 opacity-60" aria-hidden="true">
+    <div class="absolute top-10 left-[12%] w-1 h-1 bg-amber-100 rounded-full shadow-[0_0_8px_#fff]"></div>
+    <div class="absolute top-24 right-[18%] w-1.5 h-1.5 bg-amber-200 rounded-full shadow-[0_0_10px_#fde68a]"></div>
+    <div class="absolute top-16 left-[45%] w-1 h-1 bg-white rounded-full"></div>
+    <div class="absolute top-40 left-[22%] w-1 h-1 bg-sky-100 rounded-full"></div>
+    <div class="absolute top-36 right-[32%] w-1 h-1 bg-amber-100 rounded-full"></div>
+  </div>
+
+  <main class="relative z-10 w-full max-w-2xl">
+    <section id="cardVisual" class="glass-card rounded-3xl p-5 sm:p-7 flex flex-col items-center justify-between text-center relative overflow-hidden">
+      <canvas id="fireworksCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+      <div id="treeAura" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 sm:w-96 sm:h-96 bg-amber-400/15 rounded-full blur-3xl pointer-events-none transition-opacity duration-500"></div>
+
+      <header class="relative z-10 w-full pt-1">
+        <p class="uppercase tracking-[0.25em] text-xs sm:text-sm text-amber-300/90 font-medium mb-1">
+          Con los mejores deseos
+        </p>
+        <h1 class="font-script text-5xl sm:text-6xl md:text-7xl text-amber-300 gold-text-shadow leading-tight">
+          ¡Felices Fiestas!
+        </h1>
+        <div class="mt-1.5 inline-block px-4 py-1 rounded-full bg-slate-950/45 border border-amber-300/25 backdrop-blur-sm">
+          <p id="recipientGreeting" class="font-serif italic text-lg sm:text-xl text-amber-100">
+            Para alguien muy especial
+          </p>
+        </div>
+      </header>
+
+      <div class="relative z-10 w-full my-2 flex items-center justify-center">
+        <svg id="christmasTreeSvg" viewBox="0 0 600 450" class="w-full h-auto max-h-[410px] overflow-visible drop-shadow-[0_12px_24px_rgba(0,0,0,0.5)] mode-gentle " role="img" aria-label="Paisaje navideño con montañas nevadas, río, red eléctrica, reconectador, árboles, Papá Noel, pino iluminado y regalos"><defs><linearGradient id="foliageDark" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#14532d"></stop><stop offset="55%" stop-color="#0f3d22"></stop><stop offset="100%" stop-color="#082414"></stop></linearGradient><linearGradient id="foliageMid" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1b6b3a"></stop><stop offset="60%" stop-color="#134e2a"></stop><stop offset="100%" stop-color="#0b3019"></stop></linearGradient><linearGradient id="foliageTop" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#238248"></stop><stop offset="65%" stop-color="#165b31"></stop><stop offset="100%" stop-color="#0d381e"></stop></linearGradient><linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#451a03"></stop><stop offset="50%" stop-color="#78350f"></stop><stop offset="100%" stop-color="#3b1502"></stop></linearGradient><linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fef08a"></stop><stop offset="50%" stop-color="#f59e0b"></stop><stop offset="100%" stop-color="#d97706"></stop></linearGradient><linearGradient id="mountainBackGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#334155"></stop><stop offset="100%" stop-color="#1e293b"></stop></linearGradient><linearGradient id="mountainFrontGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1e3a5f"></stop><stop offset="100%" stop-color="#0f172a"></stop></linearGradient><linearGradient id="snowValleyGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.32"></stop><stop offset="50%" stop-color="#94a3b8" stop-opacity="0.18"></stop><stop offset="100%" stop-color="#0f172a" stop-opacity="0.05"></stop></linearGradient><linearGradient id="riverGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"></stop><stop offset="50%" stop-color="#0284c7" stop-opacity="0.7"></stop><stop offset="100%" stop-color="#0369a1" stop-opacity="0.85"></stop></linearGradient><filter id="bulbGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.5" result="blur"></feGaussianBlur><feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter></defs><g id="scenicBackground"><circle cx="95" cy="78" r="24" fill="#fef9c3" opacity="0.85"></circle><circle cx="95" cy="78" r="36" fill="#fef08a" opacity="0.16"></circle><g id="flyingSantaSleighGroup" aria-hidden="true"><path d="M-85,84 Q-25,74 32,76" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="3 5" opacity="0.8"></path><path d="M-70,92 Q-15,82 28,82" fill="none" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="2 6" opacity="0.65"></path><polygon points="-58,76 -56,81 -51,81 -55,84 -53,89 -58,86 -63,89 -61,84 -65,81 -60,81" fill="#fef08a" class="sleigh-dust-1"></polygon><polygon points="-28,70 -26,75 -21,75 -25,78 -23,83 -28,80 -33,83 -31,78 -35,75 -30,75" fill="#fde047" class="sleigh-dust-2"></polygon><circle cx="-42" cy="88" r="2.2" fill="#ffffff" class="sleigh-dust-3"></circle><circle cx="-12" cy="86" r="2.5" fill="#fef08a" class="sleigh-dust-1"></circle><circle cx="8" cy="72" r="2" fill="#38bdf8" class="sleigh-dust-2"></circle><g><path d="M22,86 L92,86 Q104,86 106,77" fill="none" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round"></path><line x1="38" y1="78" x2="35" y2="86" stroke="#f59e0b" stroke-width="2"></line><line x1="76" y1="78" x2="74" y2="86" stroke="#f59e0b" stroke-width="2"></line><circle cx="42" cy="63" r="12" fill="#15803d" stroke="#fde047" stroke-width="1"></circle><rect x="33" y="51" width="9" height="8" rx="1.5" fill="#e11d48" transform="rotate(-14 33 51)"></rect><rect x="43" y="49" width="8" height="8" rx="1.5" fill="#38bdf8" transform="rotate(12 43 49)"></rect><path d="M26,56 Q28,78 44,78 L86,78 Q96,78 96,65 Q82,67 74,60 Q58,68 44,58 Q34,52 26,56 Z" fill="#dc2626" stroke="#fbbf24" stroke-width="1.5"></path><circle cx="66" cy="57" r="8" fill="#dc2626"></circle><circle cx="67" cy="46" r="6.5" fill="#fed7aa"></circle><path d="M62,47 Q66,56 73,49 Z" fill="#ffffff"></path><path d="M60,42 Q66,32 75,38 L72,43 Z" fill="#dc2626"></path><circle cx="76" cy="38" r="2.2" fill="#ffffff"></circle><path d="M68,55 L82,53" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"></path><circle cx="83" cy="53" r="2.5" fill="#ffffff"></circle></g><path d="M83,53 Q118,62 152,55" fill="none" stroke="#fde047" stroke-width="1.2" opacity="0.85"></path><path d="M83,53 Q155,64 212,51" fill="none" stroke="#fde047" stroke-width="1.2" opacity="0.85"></path><g class="reindeer-back"><line x1="142" y1="68" x2="133" y2="79" stroke="#92400e" stroke-width="2.4" stroke-linecap="round"></line><line x1="148" y1="68" x2="143" y2="81" stroke="#78350f" stroke-width="2.4" stroke-linecap="round"></line><line x1="162" y1="67" x2="171" y2="77" stroke="#92400e" stroke-width="2.4" stroke-linecap="round"></line><line x1="166" y1="66" x2="177" y2="73" stroke="#78350f" stroke-width="2.4" stroke-linecap="round"></line><ellipse cx="154" cy="63" rx="14" ry="6.5" fill="#b45309"></ellipse><path d="M164,61 L171,48 L176,50 L168,64 Z" fill="#b45309"></path><ellipse cx="175" cy="48" rx="6" ry="4" fill="#d97706"></ellipse><line x1="164" y1="56" x2="171" y2="58" stroke="#dc2626" stroke-width="2.5"></line><circle cx="168" cy="58" r="1.8" fill="#fde047"></circle><path d="M172,44 L169,35 M170,39 L166,37 M174,44 L175,35" stroke="#fef3c7" stroke-width="1.3" stroke-linecap="round"></path></g><g class="reindeer-lead"><line x1="198" y1="64" x2="188" y2="75" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"></line><line x1="204" y1="64" x2="198" y2="77" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"></line><line x1="219" y1="63" x2="229" y2="72" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"></line><line x1="223" y1="62" x2="235" y2="68" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"></line><ellipse cx="211" cy="59" rx="15" ry="7" fill="#b45309"></ellipse><path d="M221,57 L229,43 L234,45 L226,60 Z" fill="#b45309"></path><ellipse cx="233" cy="43" rx="6.5" ry="4.2" fill="#d97706"></ellipse><line x1="221" y1="52" x2="229" y2="54" stroke="#dc2626" stroke-width="2.6"></line><circle cx="226" cy="54" r="2" fill="#fde047"></circle><path d="M230,39 L227,29 M228,34 L224,32 M232,39 L234,29 M233,33 L237,31" stroke="#fef3c7" stroke-width="1.4" stroke-linecap="round"></path><circle cx="240" cy="43" r="5.5" fill="#f43f5e" opacity="0.38" class="rudolph-nose"></circle><circle cx="240" cy="43" r="2.7" fill="#ff1e42"></circle></g></g><polygon points="-20,315 85,175 185,280 295,155 415,275 510,168 620,315" fill="url(#mountainBackGrad)" opacity="0.85"></polygon><polygon points="85,175 58,212 75,206 88,218 102,204 114,212" fill="#e2e8f0" opacity="0.75"></polygon><polygon points="295,155 262,198 282,190 298,205 316,192 330,200" fill="#f1f5f9" opacity="0.8"></polygon><polygon points="510,168 478,210 496,202 512,216 528,204 542,212" fill="#e2e8f0" opacity="0.75"></polygon><polygon points="-10,335 145,215 275,325 435,205 610,335" fill="url(#mountainFrontGrad)" opacity="0.92"></polygon><polygon points="145,215 112,248 134,242 148,254 166,240 180,248" fill="#cbd5e1" opacity="0.65"></polygon><polygon points="435,205 400,242 422,235 438,248 456,234 472,244" fill="#cbd5e1" opacity="0.65"></polygon><path d="M-20,320 Q150,295 310,325 T620,315 L620,435 L-20,435 Z" fill="url(#snowValleyGrad)"></path><path d="M-20,355 Q180,335 350,360 T620,348 L620,435 L-20,435 Z" fill="rgba(226, 232, 240, 0.16)"></path><path d="M175,312 C215,322 135,342 110,362 C85,382 145,405 95,432 L168,432 C205,402 138,382 162,362 C185,342 245,324 202,312 Z" fill="url(#riverGrad)"></path><line x1="150" y1="348" x2="174" y2="348" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round" class="river-glint"></line><line x1="122" y1="372" x2="152" y2="372" stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round" class="river-glint" style="animation-delay: 1.1s;"></line><line x1="130" y1="398" x2="165" y2="398" stroke="#e0f2fe" stroke-width="2.5" stroke-linecap="round" class="river-glint" style="animation-delay: 2.2s;"></line><g opacity="0.82"><rect x="-20" y="324" width="640" height="8" fill="#1e293b"></rect><line x1="-20" y1="323" x2="620" y2="323" stroke="#78350f" stroke-width="3.5" stroke-dasharray="5 7"></line><line x1="-20" y1="321" x2="620" y2="321" stroke="#cbd5e1" stroke-width="1.8"></line></g><g opacity="0.88"><polygon points="48,275 28,325 68,325" fill="#0f3d22"></polygon><polygon points="48,255 32,295 64,295" fill="#14532d"></polygon><polygon points="48,255 40,275 56,275" fill="#e2e8f0" opacity="0.7"></polygon><polygon points="82,290 65,335 99,335" fill="#0b3019"></polygon><polygon points="82,272 68,308 96,308" fill="#134e2a"></polygon><polygon points="82,272 75,289 89,289" fill="#e2e8f0" opacity="0.65"></polygon></g><g opacity="0.88"><polygon points="518,268 494,326 542,326" fill="#0f3d22"></polygon><polygon points="518,244 499,290 537,290" fill="#14532d"></polygon><polygon points="518,244 509,266 527,266" fill="#e2e8f0" opacity="0.75"></polygon><polygon points="556,286 536,336 576,336" fill="#0b3019"></polygon><polygon points="556,266 540,306 572,306" fill="#134e2a"></polygon><polygon points="556,266 549,284 563,284" fill="#e2e8f0" opacity="0.7"></polygon><polygon points="478,296 462,336 494,336" fill="#0d381e"></polygon><polygon points="478,280 465,310 491,310" fill="#165b31"></polygon></g><g id="powerLineGridGroup" aria-hidden="true"><path d="M56,192 Q300,238 544,192" fill="none" stroke="#475569" stroke-width="1.5" opacity="0.52" class="line-conductor-base"></path><path d="M56,204 Q300,252 544,204" fill="none" stroke="#475569" stroke-width="1.5" opacity="0.52" class="line-conductor-base"></path><path d="M56,216 Q300,264 544,216" fill="none" stroke="#475569" stroke-width="1.5" opacity="0.52" class="line-conductor-base"></path><path d="M56,192 Q300,238 544,192" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" class="line-current-pulse"></path><path d="M56,204 Q300,252 544,204" fill="none" stroke="#fde047" stroke-width="2.2" stroke-linecap="round" class="line-current-pulse" style="animation-delay: 0.35s;"></path><path d="M56,216 Q300,264 544,216" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" class="line-current-pulse" style="animation-delay: 0.7s;"></path><g opacity="0.88"><rect x="52" y="186" width="8" height="176" rx="2" fill="#334155" stroke="#64748b" stroke-width="0.8"></rect><rect x="34" y="196" width="44" height="5" rx="1.5" fill="#475569"></rect><rect x="42" y="187" width="6" height="9" rx="1.5" fill="#cbd5e1"></rect><rect x="53" y="187" width="6" height="9" rx="1.5" fill="#cbd5e1"></rect><rect x="64" y="187" width="6" height="9" rx="1.5" fill="#cbd5e1"></rect><circle cx="45" cy="187" r="4" fill="#38bdf8" class="insulator-glow"></circle><circle cx="56" cy="187" r="4" fill="#fde047" class="insulator-glow"></circle><circle cx="67" cy="187" r="4" fill="#34d399" class="insulator-glow"></circle><line x1="56" y1="362" x2="56" y2="371" stroke="#64748b" stroke-width="1.2"></line><line x1="49" y1="371" x2="63" y2="371" stroke="#64748b" stroke-width="1.2"></line><line x1="51.5" y1="374" x2="60.5" y2="374" stroke="#64748b" stroke-width="1.1"></line></g><g opacity="0.92"><rect x="540" y="186" width="9" height="182" rx="2" fill="#334155" stroke="#64748b" stroke-width="0.8"></rect><rect x="520" y="196" width="48" height="5" rx="1.5" fill="#475569"></rect><rect x="529" y="187" width="6" height="9" rx="1.5" fill="#cbd5e1"></rect><rect x="541" y="187" width="6" height="9" rx="1.5" fill="#cbd5e1"></rect><rect x="553" y="187" width="6" height="9" rx="1.5" fill="#cbd5e1"></rect><circle cx="532" cy="187" r="4" fill="#38bdf8" class="insulator-glow"></circle><circle cx="544" cy="187" r="4" fill="#fde047" class="insulator-glow"></circle><circle cx="556" cy="187" r="4" fill="#34d399" class="insulator-glow"></circle><line x1="544.5" y1="368" x2="544.5" y2="377" stroke="#64748b" stroke-width="1.2"></line><line x1="537.5" y1="377" x2="551.5" y2="377" stroke="#64748b" stroke-width="1.2"></line><line x1="540" y1="380" x2="549" y2="380" stroke="#64748b" stroke-width="1.1"></line></g></g><g id="recloserPoleGroup" aria-hidden="true"><rect x="528" y="246" width="14" height="4" fill="#64748b"></rect><rect x="528" y="268" width="14" height="4" fill="#64748b"></rect><rect x="502" y="226" width="5" height="14" rx="1.5" fill="#cbd5e1"></rect><rect x="513" y="226" width="5" height="14" rx="1.5" fill="#cbd5e1"></rect><rect x="524" y="226" width="5" height="14" rx="1.5" fill="#cbd5e1"></rect><line x1="504.5" y1="226" x2="532" y2="196" stroke="#94a3b8" stroke-width="1.2" opacity="0.7"></line><line x1="515.5" y1="226" x2="544" y2="196" stroke="#94a3b8" stroke-width="1.2" opacity="0.7"></line><line x1="526.5" y1="226" x2="556" y2="196" stroke="#94a3b8" stroke-width="1.2" opacity="0.7"></line><rect x="496" y="239" width="38" height="36" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="1.4"></rect><rect x="499" y="242" width="32" height="5" rx="1.5" fill="#334155"></rect><text x="515" y="260" text-anchor="middle" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="6.5" font-weight="700" letter-spacing="0.4">79 REC</text><circle id="recloserTankLed" cx="515" cy="268" r="3" fill="#10b981" class="recloser-status-led"></circle><rect x="524" y="294" width="22" height="28" rx="2.5" fill="#0f172a" stroke="#64748b" stroke-width="1.2"></rect><rect x="528" y="299" width="14" height="8" rx="1" fill="#082f49" stroke="#38bdf8" stroke-width="0.6"></rect><circle cx="531" cy="314" r="1.8" fill="#10b981" class="recloser-status-led"></circle><circle cx="538" cy="314" r="1.8" fill="#334155"></circle><g class="recloser-status-badge"><rect x="474" y="161" width="86" height="19" rx="9.5" fill="rgba(9, 21, 38, 0.9)" stroke="#34d399" stroke-width="1.2"></rect><circle id="recloserBadgeDot" cx="485" cy="170.5" r="2.8" fill="#10b981" class="recloser-status-led"></circle><text id="recloserBadgeText" x="521" y="173.8" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="7.4" font-weight="700" letter-spacing="0.3">CERRADO • OK</text></g><g class="recloser-arc-flash"><circle cx="515" cy="228" r="24" fill="#38bdf8" opacity="0.35"></circle><polygon points="518,205 504,228 514,228 509,248 528,223 517,223" fill="#fef08a" stroke="#38bdf8" stroke-width="1.2"></polygon></g></g></g><g id="jorgeWishTrainGroup" role="button" tabindex="0" aria-label="Tren de los deseos Jorge — Pulsa para liberar deseos navideños"><g id="trainBodyWrapper"><polygon points="366,294 455,274 455,316" fill="url(#starGrad)" opacity="0.38" class="train-headlight-beam"></polygon><circle cx="344" cy="272" r="5" fill="#f8fafc" class="train-steam-1"></circle><circle cx="340" cy="268" r="6.5" fill="#fef9c3" class="train-steam-2"></circle><circle cx="336" cy="264" r="7.5" fill="#e2e8f0" class="train-steam-3"></circle><g><rect x="116" y="308" width="12" height="3" fill="#94a3b8"></rect><rect x="18" y="286" width="100" height="24" rx="4" fill="#065f46" stroke="#fbbf24" stroke-width="1.3"></rect><rect x="14" y="283" width="108" height="5" rx="2" fill="#b91c1c"></rect><rect x="28" y="271" width="16" height="12" rx="2" fill="#e11d48" stroke="#fde047" stroke-width="1"></rect><line x1="36" y1="271" x2="36" y2="283" stroke="#fde047" stroke-width="1.6"></line><rect x="52" y="268" width="18" height="15" rx="2" fill="#f59e0b" stroke="#ffffff" stroke-width="1"></rect><line x1="61" y1="268" x2="61" y2="283" stroke="#ffffff" stroke-width="1.6"></line><polygon points="88,266 91,273 99,273 93,277 95,284 88,280 81,284 83,277 77,273 85,273" fill="#fde047"></polygon><circle cx="34" cy="298" r="2.3" fill="#fde047"></circle><circle cx="56" cy="298" r="2.3" fill="#38bdf8"></circle><circle cx="78" cy="298" r="2.3" fill="#fb7185"></circle><circle cx="100" cy="298" r="2.3" fill="#fde047"></circle><circle cx="38" cy="314" r="6.5" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.8"></circle><circle cx="38" cy="314" r="2.5" fill="#fbbf24"></circle><circle cx="96" cy="314" r="6.5" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.8"></circle><circle cx="96" cy="314" r="2.5" fill="#fbbf24"></circle></g><g><rect x="242" y="308" width="12" height="3" fill="#94a3b8"></rect><rect x="126" y="280" width="118" height="30" rx="5" fill="#991b1b" stroke="#fbbf24" stroke-width="1.4"></rect><rect x="122" y="276" width="126" height="5" rx="2.5" fill="#fbbf24"></rect><rect x="136" y="286" width="18" height="12" rx="2" fill="#fef3c7" opacity="0.92"></rect><rect x="162" y="286" width="18" height="12" rx="2" fill="#fef3c7" opacity="0.92"></rect><rect x="188" y="286" width="18" height="12" rx="2" fill="#fef3c7" opacity="0.92"></rect><rect x="214" y="286" width="18" height="12" rx="2" fill="#fef3c7" opacity="0.92"></rect><rect x="114" y="253" width="142" height="20" rx="10" fill="#450a0a" stroke="#fbbf24" stroke-width="1.6"></rect><text x="185" y="266.5" text-anchor="middle" fill="#fef08a" font-family="Inter, sans-serif" font-size="9.6" font-weight="700" letter-spacing="0.3">✨ Tren de los deseos Jorge ✨</text><circle cx="148" cy="314" r="6.5" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.8"></circle><circle cx="148" cy="314" r="2.5" fill="#fbbf24"></circle><circle cx="220" cy="314" r="6.5" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.8"></circle><circle cx="220" cy="314" r="2.5" fill="#fbbf24"></circle></g><g><rect x="252" y="272" width="44" height="38" rx="4" fill="#b91c1c" stroke="#fca5a5" stroke-width="1"></rect><rect x="248" y="268" width="52" height="5" rx="2.5" fill="#fbbf24"></rect><rect x="262" y="278" width="22" height="15" rx="2" fill="#fef3c7" opacity="0.95"></rect><rect x="296" y="284" width="62" height="26" rx="4" fill="#dc2626"></rect><line x1="312" y1="284" x2="312" y2="310" stroke="#fbbf24" stroke-width="2.2"></line><line x1="334" y1="284" x2="334" y2="310" stroke="#fbbf24" stroke-width="2.2"></line><polygon points="338,284 341,271 349,271 352,284" fill="#1e293b" stroke="#fbbf24" stroke-width="1"></polygon><rect x="358" y="287" width="7" height="21" rx="2" fill="#1e293b"></rect><circle cx="365" cy="294" r="4.5" fill="#fef08a" stroke="#f59e0b" stroke-width="1.2"></circle><polygon points="358,310 374,317 358,317" fill="#fbbf24"></polygon><path d="M256,304 Q282,310 308,304 Q332,310 354,304" fill="none" stroke="#15803d" stroke-width="2.8" stroke-linecap="round"></path><circle cx="270" cy="306" r="2" fill="#fde047"></circle><circle cx="295" cy="306" r="2" fill="#38bdf8"></circle><circle cx="320" cy="306" r="2" fill="#f43f5e"></circle><circle cx="344" cy="306" r="2" fill="#fde047"></circle><circle cx="270" cy="313" r="8" fill="#0f172a" stroke="#cbd5e1" stroke-width="2"></circle><circle cx="270" cy="313" r="3" fill="#fbbf24"></circle><circle cx="294" cy="313" r="8" fill="#0f172a" stroke="#cbd5e1" stroke-width="2"></circle><circle cx="294" cy="313" r="3" fill="#fbbf24"></circle><line x1="270" y1="313" x2="294" y2="313" stroke="#fbbf24" stroke-width="2.2"></line><circle cx="326" cy="314" r="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.8"></circle><circle cx="326" cy="314" r="2.2" fill="#fbbf24"></circle><circle cx="346" cy="314" r="6" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.8"></circle><circle cx="346" cy="314" r="2.2" fill="#fbbf24"></circle></g></g></g><g id="santaClausGroup"><g id="santaHand"><path d="M352,248 Q368,236 375,222" stroke="#dc2626" stroke-width="11" stroke-linecap="round" fill="none"></path><circle cx="376" cy="220" r="6.5" fill="#ffffff"></circle><circle cx="378" cy="215" r="5" fill="#fde68a"></circle></g><path d="M322,235 Q355,235 362,275 L320,275 Z" fill="#dc2626"></path><circle cx="342" cy="214" r="16" fill="#fed7aa"></circle><circle cx="348" cy="215" r="3" fill="#fda4af" opacity="0.8"></circle><circle cx="345" cy="210" r="2" fill="#1e293b"></circle><circle cx="352" cy="213" r="3.2" fill="#fb7185"></circle><path d="M327,215 Q326,238 344,240 Q360,238 357,216 Q348,224 342,220 Q334,224 327,215 Z" fill="#ffffff"></path><path d="M326,204 Q340,178 364,192 Q354,198 356,205 Z" fill="#dc2626"></path><rect x="324" y="201" width="35" height="6" rx="3" fill="#ffffff"></rect><circle cx="366" cy="193" r="4.5" fill="#ffffff"></circle></g><g id="mainChristmasTree" transform="translate(100, 0)"><ellipse cx="200" cy="418" rx="155" ry="20" fill="rgba(241, 245, 249, 0.35)"></ellipse><path d="M178,365 L222,365 L228,415 C228,419 172,419 172,415 Z" fill="url(#trunkGrad)"></path><path d="M200,205 C155,260 105,315 62,362 C110,378 290,378 338,362 C295,315 245,260 200,205 Z" fill="url(#foliageDark)"></path><path d="M200,145 C162,195 122,245 86,288 C132,303 268,303 314,288 C278,245 238,195 200,145 Z" fill="url(#foliageMid)"></path><path d="M200,95 C170,138 140,178 112,215 C148,228 252,228 288,215 C260,178 230,138 200,95 Z" fill="url(#foliageTop)"></path><path d="M200,52 C178,86 158,118 138,148 C165,157 235,157 262,148 C242,118 222,86 200,52 Z" fill="#279251"></path><path d="M138,148 Q165,157 182,152 Q160,151 144,142 Z" fill="rgba(255,255,255,0.28)"></path><path d="M262,148 Q235,157 218,152 Q240,151 256,142 Z" fill="rgba(255,255,255,0.28)"></path><path d="M112,215 Q148,228 175,221 Q145,220 120,208 Z" fill="rgba(255,255,255,0.25)"></path><path d="M288,215 Q252,228 225,221 Q255,220 280,208 Z" fill="rgba(255,255,255,0.25)"></path><path d="M86,288 Q132,303 168,295 Q128,294 95,280 Z" fill="rgba(255,255,255,0.22)"></path><path d="M314,288 Q268,303 232,295 Q272,294 305,280 Z" fill="rgba(255,255,255,0.22)"></path><path d="M155,132 Q200,154 245,132" fill="none" stroke="rgba(253, 224, 71, 0.45)" stroke-width="2.2" stroke-linecap="round"></path><path d="M130,192 Q200,224 270,192" fill="none" stroke="rgba(253, 224, 71, 0.45)" stroke-width="2.4" stroke-linecap="round"></path><path d="M104,262 Q200,302 296,262" fill="none" stroke="rgba(253, 224, 71, 0.45)" stroke-width="2.6" stroke-linecap="round"></path><path d="M80,336 Q200,382 320,336" fill="none" stroke="rgba(253, 224, 71, 0.45)" stroke-width="2.8" stroke-linecap="round"></path><g id="lightsContainer"><circle cx="184.0" cy="92.0" r="4.3" fill="#fde047" filter="url(#bulbGlow)" class="bulb" style="--dur: 1.80s; --delay: 0.00s; --fast-dur: 0.55s; --fast-delay: 0.00s;"></circle><circle cx="200.0" cy="106.0" r="4.3" fill="#fb7185" filter="url(#bulbGlow)" class="bulb" style="--dur: 2.15s; --delay: 0.28s; --fast-dur: 0.69s; --fast-delay: 0.12s;"></circle><circle cx="216.0" cy="92.0" r="4.3" fill="#38bdf8" filter="url(#bulbGlow)" class="bulb" style="--dur: 2.50s; --delay: 0.56s; --fast-dur: 0.83s; --fast-delay: 0.24s;"></circle><circle cx="162.0" cy="128.0" r="4.3" fill="#34d399" filter="url(#bulbGlow)" class="bulb" style="--dur: 2.85s; --delay: 0.84s; --fast-dur: 0.97s; --fast-delay: 0.36s;"></circle><circle cx="181.0" cy="137.9" r="4.3" fill="#f59e0b" filter="url(#bulbGlow)" class="bulb" style="--dur: 3.20s; --delay: 1.12s; --fast-dur: 0.55s; --fast-delay: 0.48s;"></circle><circle cx="200.0" cy="142.0" r="4.3" fill="#e879f9" filter="url(#bulbGlow)" class="bulb" style="--dur: 1.80s; --delay: 1.40s; --fast-dur: 0.69s; --fast-delay: 0.00s;"></circle><circle cx="219.0" cy="137.9" r="4.3" fill="#fde047" filter="url(#bulbGlow)" class="bulb" style="--dur: 2.15s; --delay: 1.68s; --fast-dur: 0.83s; --fast-delay: 0.12s;"></circle><circle cx="238.0" cy="128.0" r="4.3" fill="#fb7185" filter="url(#bulbGlow)" class="bulb" style="--dur: 2.50s; --delay: 0.00s; --fast-dur: 0.97s; --fast-delay: 0.24s;"></circle><circle cx="142.0" cy="168.0" r="4.3" fill="#38bdf8" filter="url(#bulbGlow)" class="bulb" style="--dur: 2.85s; --delay: 0.28s; --fast-dur: 0.55s; --fast-delay: 0.36s;"></circle><circle cx="165.2" cy="176.2" r="4.3" fill="#34d399" filter="url(#bulbGlow)" class="bulb" style="--dur: 3.20s; --delay: 0.56s; --fast-dur: 0.69s; --fast-delay: 0.48s;"></circle><circle cx="188.4" cy="181.3" r="4.3" fill="#f59e0b" filter="url(#bulbGlow)" class="bulb" style="--dur: 1.80s; --delay: 0.84s; --fast-dur: 0.83s; --fast-delay: 0.00s;"></circle><circle cx="211.6" cy="181.3" r="4.3" fill="#e879f9" filter="url(#bulbGlow)" class="bulb" style="--dur: 2.15s; --delay: 1.12s; --fast-dur: 0.97s; --fast-delay: 0.12s;"></circle><circle cx="234.8" cy="176.2" r="4.3" fill="#fde047" filter="url(#bulbGlow)" class="bulb" style="--dur: 2.50s; --delay: 1.40s; --fast-dur: 0.55s; --fast-delay: 0.24s;"></circle><circle cx="258.0" cy="168.0" r="4.3" fill="#fb7185" filter="url(#bulbGlow)" class="bulb" style="--dur: 2.85s; --delay: 1.68s; --fast-dur: 0.69s; --fast-delay: 0.36s;"></circle><circle cx="122.0" cy="205.0" r="4.3" fill="#38bdf8" filter="url(#bulbGlow)" class="bulb" style="--dur: 3.20s; --delay: 0.00s; --fast-dur: 0.83s; --fast-delay: 0.48s;"></circle><circle cx="148.0" cy="212.0" r="4.3" fill="#34d399" filter="url(#bulbGlow)" class="bulb" style="--dur: 1.80s; --delay: 0.28s; --fast-dur: 0.97s; --fast-delay: 0.00s;"></circle><circle cx="174.0" cy="217.1" r="4.3" fill="#f59e0b" filter="url(#bulbGlow)" class="bulb" style="--dur: 2.15s; --delay: 0.56s; --fast-dur: 0.55s; --fast-delay: 0.12s;"></circle><circle cx="200.0" cy="219.0" r="4.3" fill="#e879f9" filter="url(#bulbGlow)" class="bulb" style="--dur: 2.50s; --delay: 0.84s; --fast-dur: 0.69s; --fast-delay: 0.24s;"></circle><circle cx="226.0" cy="217.1" r="4.3" fill="#fde047" filter="url(#bulbGlow)" class="bulb" style="--dur: 2.85s; --delay: 1.12s; --fast-dur: 0.83s; --fast-delay: 0.36s;"></circle><circle cx="252.0" cy="212.0" r="4.3" fill="#fb7185" filter="url(#bulbGlow)" class="bulb" style="--dur: 3.20s; --delay: 1.40s; --fast-dur: 0.97s; --fast-delay: 0.48s;"></circle><circle cx="278.0" cy="205.0" r="4.3" fill="#38bdf8" filter="url(#bulbGlow)" class="bulb" style="--dur: 1.80s; --delay: 1.68s; --fast-dur: 0.55s; --fast-delay: 0.00s;"></circle><circle cx="102.0" cy="252.0" r="4.3" fill="#34d399" filter="url(#bulbGlow)" class="bulb" style="--dur: 2.15s; --delay: 0.00s; --fast-dur: 0.69s; --fast-delay: 0.12s;"></circle><circle cx="130.0" cy="258.1" r="4.3" fill="#f59e0b" filter="url(#bulbGlow)" class="bulb" style="--dur: 2.50s; --delay: 0.28s; --fast-dur: 0.83s; --fast-delay: 0.24s;"></circle><circle cx="158.0" cy="262.9" r="4.3" fill="#e879f9" filter="url(#bulbGlow)" class="bulb" style="--dur: 2.85s; --delay: 0.56s; --fast-dur: 0.97s; --fast-delay: 0.36s;"></circle><circle cx="186.0" cy="265.6" r="4.3" fill="#fde047" filter="url(#bulbGlow)" class="bulb" style="--dur: 3.20s; --delay: 0.84s; --fast-dur: 0.55s; --fast-delay: 0.48s;"></circle><circle cx="214.0" cy="265.6" r="4.3" fill="#fb7185" filter="url(#bulbGlow)" class="bulb" style="--dur: 1.80s; --delay: 1.12s; --fast-dur: 0.69s; --fast-delay: 0.00s;"></circle><circle cx="242.0" cy="262.9" r="4.3" fill="#38bdf8" filter="url(#bulbGlow)" class="bulb" style="--dur: 2.15s; --delay: 1.40s; --fast-dur: 0.83s; --fast-delay: 0.12s;"></circle><circle cx="270.0" cy="258.1" r="4.3" fill="#34d399" filter="url(#bulbGlow)" class="bulb" style="--dur: 2.50s; --delay: 1.68s; --fast-dur: 0.97s; --fast-delay: 0.24s;"></circle><circle cx="298.0" cy="252.0" r="4.3" fill="#f59e0b" filter="url(#bulbGlow)" class="bulb" style="--dur: 2.85s; --delay: 0.00s; --fast-dur: 0.55s; --fast-delay: 0.36s;"></circle><circle cx="82.0" cy="312.0" r="4.3" fill="#e879f9" filter="url(#bulbGlow)" class="bulb" style="--dur: 3.20s; --delay: 0.28s; --fast-dur: 0.69s; --fast-delay: 0.48s;"></circle><circle cx="111.5" cy="317.4" r="4.3" fill="#fde047" filter="url(#bulbGlow)" class="bulb" style="--dur: 1.80s; --delay: 0.56s; --fast-dur: 0.83s; --fast-delay: 0.00s;"></circle><circle cx="141.0" cy="321.9" r="4.3" fill="#fb7185" filter="url(#bulbGlow)" class="bulb" style="--dur: 2.15s; --delay: 0.84s; --fast-dur: 0.97s; --fast-delay: 0.12s;"></circle><circle cx="170.5" cy="324.9" r="4.3" fill="#38bdf8" filter="url(#bulbGlow)" class="bulb" style="--dur: 2.50s; --delay: 1.12s; --fast-dur: 0.55s; --fast-delay: 0.24s;"></circle><circle cx="200.0" cy="326.0" r="4.3" fill="#34d399" filter="url(#bulbGlow)" class="bulb" style="--dur: 2.85s; --delay: 1.40s; --fast-dur: 0.69s; --fast-delay: 0.36s;"></circle><circle cx="229.5" cy="324.9" r="4.3" fill="#f59e0b" filter="url(#bulbGlow)" class="bulb" style="--dur: 3.20s; --delay: 1.68s; --fast-dur: 0.83s; --fast-delay: 0.48s;"></circle><circle cx="259.0" cy="321.9" r="4.3" fill="#e879f9" filter="url(#bulbGlow)" class="bulb" style="--dur: 1.80s; --delay: 0.00s; --fast-dur: 0.97s; --fast-delay: 0.00s;"></circle><circle cx="288.5" cy="317.4" r="4.3" fill="#fde047" filter="url(#bulbGlow)" class="bulb" style="--dur: 2.15s; --delay: 0.28s; --fast-dur: 0.55s; --fast-delay: 0.12s;"></circle><circle cx="318.0" cy="312.0" r="4.3" fill="#fb7185" filter="url(#bulbGlow)" class="bulb" style="--dur: 2.50s; --delay: 0.56s; --fast-dur: 0.69s; --fast-delay: 0.24s;"></circle></g><g id="treeStar" class="star-glow "><polygon points="200,16 207,35 227,35 211,47 217,66 200,54 183,66 189,47 173,35 193,35" fill="url(#starGrad)" stroke="#fef9c3" stroke-width="1.2" stroke-linejoin="round"></polygon><circle cx="200" cy="43" r="4" fill="#ffffff" opacity="0.85"></circle></g><g id="presentsGroup"><g class="toy-pop"><g class="toy-float"><circle cx="115" cy="342" r="5" fill="#b45309"></circle><circle cx="133" cy="342" r="5" fill="#b45309"></circle><circle cx="124" cy="350" r="10" fill="#d97706"></circle><ellipse cx="124" cy="367" rx="11" ry="12" fill="#d97706"></ellipse><circle cx="124" cy="352" r="4" fill="#fde68a"></circle><circle cx="121" cy="348" r="1.3" fill="#1e293b"></circle><circle cx="127" cy="348" r="1.3" fill="#1e293b"></circle><circle cx="124" cy="351" r="1.5" fill="#451a03"></circle><polygon points="118,360 124,363 118,366" fill="#e11d48"></polygon><polygon points="130,360 124,363 130,366" fill="#e11d48"></polygon></g></g><g class="toy-pop toy-delay-1"><g class="toy-float" style="animation-delay: 1.1s;"><circle cx="156" cy="365" r="11" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2"></circle><path d="M148,358 Q156,365 164,358" fill="none" stroke="#fbbf24" stroke-width="2.5"></path><path d="M148,372 Q156,365 164,372" fill="none" stroke="#f43f5e" stroke-width="2.5"></path></g></g><g class="toy-pop toy-delay-2"><g class="toy-float" style="animation-delay: 1.4s;"><rect x="255" y="346" width="5" height="9" rx="1" fill="#ef4444"></rect><rect x="252" y="354" width="18" height="11" rx="2" fill="#2563eb"></rect><rect x="268" y="348" width="12" height="17" rx="2" fill="#f59e0b"></rect><rect x="271" y="351" width="6" height="6" rx="1" fill="#fef9c3"></rect><circle cx="257" cy="367" r="4" fill="#1e293b" stroke="#fbbf24" stroke-width="1.2"></circle><circle cx="274" cy="367" r="4" fill="#1e293b" stroke="#fbbf24" stroke-width="1.2"></circle></g></g><g id="giftLeft"><rect x="104" y="382" width="42" height="33" rx="3" fill="#be123c"></rect><rect x="122" y="382" width="6" height="33" fill="#fbbf24"></rect><g class="gift-lid gift-lid-left"><rect x="101" y="375" width="48" height="8" rx="2" fill="#e11d48"></rect><rect x="122" y="375" width="6" height="8" fill="#fde047"></rect><path d="M125,375 C117,366 112,372 125,375 C138,372 133,366 125,375" fill="none" stroke="#fde047" stroke-width="2.5"></path></g></g><g id="giftRight"><rect x="246" y="386" width="40" height="29" rx="3" fill="#d97706"></rect><rect x="263" y="386" width="6" height="29" fill="#fef3c7"></rect><g class="gift-lid gift-lid-right"><rect x="243" y="379" width="46" height="8" rx="2" fill="#f59e0b"></rect><rect x="263" y="379" width="6" height="8" fill="#ffffff"></rect><path d="M266,379 C258,370 253,376 266,379 C279,376 274,370 266,379" fill="none" stroke="#ffffff" stroke-width="2.5"></path></g></g></g></g><g id="protectionShieldGroup" aria-hidden="true"><ellipse cx="300" cy="236" rx="164" ry="184" fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-dasharray="10 10" opacity="0.6" class="shield-dome-ring"></ellipse><ellipse cx="300" cy="236" rx="150" ry="168" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.32" class="shield-radar-wave"></ellipse><circle cx="504.5" cy="228" r="7" fill="none" stroke="#2dd4bf" stroke-width="1.4" class="arrester-ring"></circle><circle cx="515.5" cy="228" r="7" fill="none" stroke="#2dd4bf" stroke-width="1.4" class="arrester-ring"></circle><circle cx="526.5" cy="228" r="7" fill="none" stroke="#2dd4bf" stroke-width="1.4" class="arrester-ring"></circle><g><rect x="448" y="40" width="132" height="64" rx="12" fill="rgba(9, 21, 38, 0.88)" stroke="#2dd4bf" stroke-width="1.3"></rect><text x="514" y="57" text-anchor="middle" fill="#5eead4" font-family="Inter, sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.8">PROTECCIONES OK</text><line x1="460" y1="63" x2="568" y2="63" stroke="rgba(45,212,191,0.3)" stroke-width="1"></line><circle cx="468" cy="76" r="3" fill="#34d399"></circle><text x="476" y="79" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="8" font-weight="600">50/51</text><circle cx="522" cy="76" r="3" fill="#34d399"></circle><text x="530" y="79" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="8" font-weight="600">51N</text><circle cx="468" cy="93" r="3" fill="#38bdf8"></circle><text x="476" y="96" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="8" font-weight="600">79 REC</text><circle cx="522" cy="93" r="3" fill="#fbbf24"></circle><text x="530" y="96" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="8" font-weight="600">49 TÉRM</text></g></g><g id="wishesSkyContainer"></g></svg>
+      </div>
+
+      <div class="relative z-10 w-full max-w-xl mx-auto my-2">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" role="group" aria-label="Efectos interactivos de la escena navideña">
+          <button type="button" id="btnSnowToggle" class="scene-action-btn rounded-xl py-2 px-2.5 text-xs font-medium bg-slate-900/80 hover:bg-slate-800 text-sky-200 border border-sky-400/30 transition flex items-center justify-center gap-1.5 shadow-md active:scale-95">
+            <span>❄️</span><span id="snowBtnLabel">Más nieve</span>
+          </button>
+          <button type="button" id="btnFireworks" class="scene-action-btn rounded-xl py-2 px-2.5 text-xs font-medium bg-slate-900/80 hover:bg-slate-800 text-amber-200 border border-amber-400/30 transition flex items-center justify-center gap-1.5 shadow-md active:scale-95">
+            <span>🎆</span><span>Fuegos</span>
+          </button>
+          <button type="button" id="btnOpenGifts" class="scene-action-btn rounded-xl py-2 px-2.5 text-xs font-medium bg-slate-900/80 hover:bg-slate-800 text-rose-200 border border-rose-400/30 transition flex items-center justify-center gap-1.5 shadow-md active:scale-95">
+            <span>🎁</span><span id="giftsBtnLabel">Abrir regalos</span>
+          </button>
+          <button type="button" id="btnSantaPeek" class="scene-action-btn rounded-xl py-2 px-2.5 text-xs font-medium bg-slate-900/80 hover:bg-slate-800 text-emerald-200 border border-emerald-400/30 transition flex items-center justify-center gap-1.5 shadow-md active:scale-95">
+            <span>🎅</span><span id="santaBtnLabel">Papá Noel</span>
+          </button>
+          <button type="button" id="btnFlyingSanta" class="scene-action-btn rounded-xl py-2 px-2.5 text-xs font-medium bg-slate-900/80 hover:bg-slate-800 text-amber-200 border border-amber-300/35 transition flex items-center justify-center gap-1.5 shadow-md active:scale-95">
+            <span>🛷</span><span id="flyingSantaBtnLabel">Papá Noel volando</span>
+          </button>
+          <button type="button" id="btnJorgeTrain" class="scene-action-btn rounded-xl py-2 px-3 text-xs font-semibold bg-gradient-to-r from-red-900/85 via-amber-900/75 to-red-900/85 hover:from-red-800/90 hover:to-amber-800/85 text-amber-200 border border-amber-400/45 transition flex items-center justify-center gap-1.5 shadow-md active:scale-95 ">
+            <span>🚂</span><span id="jorgeTrainBtnLabel">Tren de los deseos Jorge</span>
+          </button>
+          <button type="button" id="btnGridEnergized" class="scene-action-btn rounded-xl py-2 px-2.5 text-xs font-medium bg-slate-900/80 hover:bg-slate-800 text-cyan-200 border border-cyan-400/35 transition flex items-center justify-center gap-1.5 shadow-md active:scale-95">
+            <span>⚡</span><span id="gridBtnLabel">Red energizada</span>
+          </button>
+          <button type="button" id="btnRecloser" class="scene-action-btn rounded-xl py-2 px-2.5 text-xs font-medium bg-slate-900/80 hover:bg-slate-800 text-orange-200 border border-orange-400/35 transition flex items-center justify-center gap-1.5 shadow-md active:scale-95">
+            <span>🔄</span><span id="recloserBtnLabel">Reconectador</span>
+          </button>
+          <button type="button" id="btnProtections" class="col-span-2 sm:col-span-1 scene-action-btn rounded-xl py-2 px-2.5 text-xs font-medium bg-slate-900/80 hover:bg-slate-800 text-teal-200 border border-teal-400/35 transition flex items-center justify-center gap-1.5 shadow-md active:scale-95">
+            <span>🛡️</span><span id="protectionsBtnLabel">Protecciones</span>
+          </button>
+          <button type="button" id="btnChristmasMusic" class="col-span-2 sm:col-span-3 scene-action-btn rounded-xl py-2.5 px-3 text-xs font-semibold bg-gradient-to-r from-slate-900/90 via-indigo-950/85 to-slate-900/90 hover:from-slate-800 hover:to-indigo-900/85 border border-amber-300/40 text-amber-200 transition flex items-center justify-center gap-2 shadow-md active:scale-95">
+            <span id="musicBtnIcon">🎵</span><span id="musicBtnLabel">Sonido navideño</span>
+          </button>
+        </div>
+
+        <div id="jorgeWishComposer" class="hidden mt-2.5 p-2.5 rounded-2xl bg-slate-950/75 border border-amber-400/30 backdrop-blur-md transition-all">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <input type="text" id="customJorgeWishInput" maxlength="24" placeholder="Escribe un deseo para Jorge (ej. ¡Éxitos!)" class="flex-1 rounded-xl bg-slate-900/90 border border-white/15 px-3 py-1.5 text-xs text-amber-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400/60" />
+            <button type="button" id="sendCustomJorgeWishBtn" class="rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-xs px-3.5 py-1.5 transition flex items-center justify-center gap-1 shadow-sm active:scale-95">
+              <span>✨</span><span>Lanzar deseo</span>
+            </button>
+          </div>
+          <p class="text-[11px] text-amber-200/80 mt-1 text-center">Toca el tren al pasar detrás del pino o lanza tu propio deseo luminoso al cielo</p>
+        </div>
+      </div>
+
+      <footer class="relative z-10 w-full max-w-lg mx-auto pt-1 pb-0.5">
+        <div class="relative px-4 py-3 rounded-2xl bg-slate-950/55 border border-white/10 backdrop-blur-sm">
+          <p id="cardDedicationText" class="font-serif text-sm sm:text-base text-slate-100 leading-relaxed">
+            “Que esta Navidad llene tu hogar de paz, abrazos sinceros, risas compartidas y mucha esperanza.”
+          </p>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <footer class="relative z-10 w-full max-w-2xl mt-6 text-center">
+    <div class="inline-flex flex-col items-center gap-0.5 px-5 py-2.5 rounded-2xl bg-slate-950/45 border border-white/10 backdrop-blur-md">
+      <p class="text-xs sm:text-sm text-amber-200/90 font-medium tracking-wide">
+        Creado por <span class="text-white font-semibold">Jorge Cerviño</span>
+      </p>
+      <p class="text-[11px] sm:text-xs text-slate-300/80">
+        Creador de experiencias digitales, código creativo y detalles festivos hechos con cariño.
+      </p>
+    </div>
+  </footer>
+
+  <div id="toastNotification" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-slate-900/95 border border-amber-400/40 text-amber-100 text-sm font-medium shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2"></div>
+
+  <script>
+    const INITIAL_STATE = {"recipientName":"","dedication":"Que esta Navidad llene tu hogar de paz, abrazos sinceros, risas compartidas y mucha esperanza.","lightsOn":true,"lightMode":"gentle","heavySnow":false,"giftsOpened":false,"santaPeeking":false,"santaFlying":false,"jorgeTrainActive":false,"gridEnergized":false,"protectionActive":false};
+    const MELODY_DATA = {"bpm":156,"notes":[{"freq":659.25,"beats":1,"bell":true},{"freq":659.25,"beats":1},{"freq":659.25,"beats":2,"bell":true},{"freq":659.25,"beats":1,"bell":true},{"freq":659.25,"beats":1},{"freq":659.25,"beats":2,"bell":true},{"freq":659.25,"beats":1,"bell":true},{"freq":783.99,"beats":1},{"freq":523.25,"beats":1.5,"bell":true},{"freq":587.33,"beats":0.5},{"freq":659.25,"beats":4,"bell":true},{"freq":698.46,"beats":1,"bell":true},{"freq":698.46,"beats":1},{"freq":698.46,"beats":1.5},{"freq":698.46,"beats":0.5},{"freq":698.46,"beats":1,"bell":true},{"freq":659.25,"beats":1},{"freq":659.25,"beats":1},{"freq":659.25,"beats":0.5},{"freq":659.25,"beats":0.5},{"freq":659.25,"beats":1,"bell":true},{"freq":587.33,"beats":1},{"freq":587.33,"beats":1},{"freq":659.25,"beats":1},{"freq":587.33,"beats":2,"bell":true},{"freq":783.99,"beats":2},{"freq":659.25,"beats":1,"bell":true},{"freq":659.25,"beats":1},{"freq":659.25,"beats":2,"bell":true},{"freq":659.25,"beats":1,"bell":true},{"freq":659.25,"beats":1},{"freq":659.25,"beats":2,"bell":true},{"freq":659.25,"beats":1,"bell":true},{"freq":783.99,"beats":1},{"freq":523.25,"beats":1.5,"bell":true},{"freq":587.33,"beats":0.5},{"freq":659.25,"beats":4,"bell":true},{"freq":698.46,"beats":1,"bell":true},{"freq":698.46,"beats":1},{"freq":698.46,"beats":1.5},{"freq":698.46,"beats":0.5},{"freq":698.46,"beats":1,"bell":true},{"freq":659.25,"beats":1},{"freq":659.25,"beats":1},{"freq":659.25,"beats":0.5},{"freq":659.25,"beats":0.5},{"freq":783.99,"beats":1,"bell":true},{"freq":783.99,"beats":1},{"freq":698.46,"beats":1},{"freq":587.33,"beats":1},{"freq":523.25,"beats":3,"bell":true}]};
+    document.addEventListener('DOMContentLoaded', () => {
+      const treeSvg = document.getElementById('christmasTreeSvg');
+      const treeStar = document.getElementById('treeStar');
+      const treeAura = document.getElementById('treeAura');
+      const presentsGroup = document.getElementById('presentsGroup');
+      const santaClausGroup = document.getElementById('santaClausGroup');
+      const flyingSantaSleighGroup = document.getElementById('flyingSantaSleighGroup');
+      const jorgeWishTrainGroup = document.getElementById('jorgeWishTrainGroup');
+      const wishesSkyContainer = document.getElementById('wishesSkyContainer');
+      const jorgeWishComposer = document.getElementById('jorgeWishComposer');
+      const customJorgeWishInput = document.getElementById('customJorgeWishInput');
+      const sendCustomJorgeWishBtn = document.getElementById('sendCustomJorgeWishBtn');
+      const toast = document.getElementById('toastNotification');
+
+      let heavySnow = INITIAL_STATE.heavySnow;
+      let giftsOpened = INITIAL_STATE.giftsOpened;
+      let santaPeeking = INITIAL_STATE.santaPeeking;
+      let santaFlying = INITIAL_STATE.santaFlying;
+      let jorgeTrainActive = INITIAL_STATE.jorgeTrainActive;
+      let gridEnergized = Boolean(INITIAL_STATE.gridEnergized);
+      let protectionActive = Boolean(INITIAL_STATE.protectionActive);
+      let recloserPhase = 'closed';
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2600);
+      }
+
+      // Apply locked author lighting configuration and initial scene state
+      treeSvg.classList.remove('mode-gentle', 'mode-party', 'mode-steady', 'mode-off');
+      if (!INITIAL_STATE.lightsOn) {
+        treeSvg.classList.add('mode-off');
+        treeStar.classList.add('star-off');
+        treeAura.style.opacity = '0.15';
+      } else {
+        treeSvg.classList.add('mode-' + INITIAL_STATE.lightMode);
+        treeStar.classList.remove('star-off');
+        treeAura.style.opacity = '1';
+      }
+      presentsGroup.classList.toggle('presents-opened', giftsOpened);
+      santaClausGroup.classList.toggle('santa-peeking', santaPeeking);
+      flyingSantaSleighGroup.classList.toggle('sleigh-flying', santaFlying);
+      const powerLineGridGroup = document.getElementById('powerLineGridGroup');
+      const recloserPoleGroup = document.getElementById('recloserPoleGroup');
+      const protectionShieldGroup = document.getElementById('protectionShieldGroup');
+      const recloserTankLed = document.getElementById('recloserTankLed');
+      const recloserBadgeDot = document.getElementById('recloserBadgeDot');
+      const recloserBadgeText = document.getElementById('recloserBadgeText');
+      if (powerLineGridGroup) powerLineGridGroup.classList.toggle('grid-energized', gridEnergized);
+      if (protectionShieldGroup) protectionShieldGroup.classList.toggle('protection-active', protectionActive);
+
+      // Fireworks
+      const fwCanvas = document.getElementById('fireworksCanvas');
+      const fwCtx = fwCanvas.getContext('2d');
+      const cardVisual = document.getElementById('cardVisual');
+      let fwParticles = [];
+      let fwRunning = false;
+
+      function resizeFw() {
+        const r = cardVisual.getBoundingClientRect();
+        fwCanvas.width = r.width;
+        fwCanvas.height = r.height;
+      }
+
+      function spawnBurst(x, y) {
+        const palette = ['#fbbf24', '#f43f5e', '#38bdf8', '#34d399', '#e879f9', '#ffffff'];
+        const color = palette[Math.floor(Math.random() * palette.length)];
+        for (let i = 0; i < 42; i++) {
+          const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.2;
+          const speed = Math.random() * 3.4 + 1.2;
+          fwParticles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, alpha: 1, decay: Math.random() * 0.018 + 0.014, color, size: Math.random() * 2.4 + 1.2 });
+        }
+        if (!fwRunning) { fwRunning = true; animateFw(); }
+      }
+
+      function animateFw() {
+        fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+        for (let i = fwParticles.length - 1; i >= 0; i--) {
+          const p = fwParticles[i];
+          p.x += p.vx; p.y += p.vy; p.vy += 0.045; p.vx *= 0.985; p.alpha -= p.decay;
+          if (p.alpha <= 0) { fwParticles.splice(i, 1); continue; }
+          fwCtx.save();
+          fwCtx.globalAlpha = p.alpha;
+          fwCtx.beginPath(); fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          fwCtx.fillStyle = p.color; fwCtx.shadowBlur = 8; fwCtx.shadowColor = p.color;
+          fwCtx.fill(); fwCtx.restore();
+        }
+        if (fwParticles.length > 0) requestAnimationFrame(animateFw);
+        else { fwRunning = false; fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height); }
+      }
+
+      document.getElementById('btnFireworks').addEventListener('click', () => {
+        resizeFw();
+        const w = fwCanvas.width, h = fwCanvas.height;
+        [{ x: w * 0.22, y: h * 0.22, d: 0 }, { x: w * 0.78, y: h * 0.2, d: 220 }, { x: w * 0.5, y: h * 0.15, d: 450 }, { x: w * 0.34, y: h * 0.28, d: 700 }, { x: w * 0.68, y: h * 0.27, d: 900 }]
+          .forEach((b) => setTimeout(() => spawnBurst(b.x, b.y), b.d));
+      });
+
+      // Gifts
+      const btnOpenGifts = document.getElementById('btnOpenGifts');
+      const giftsBtnLabel = document.getElementById('giftsBtnLabel');
+      btnOpenGifts.addEventListener('click', () => {
+        giftsOpened = !giftsOpened;
+        presentsGroup.classList.toggle('presents-opened', giftsOpened);
+        giftsBtnLabel.textContent = giftsOpened ? 'Cerrar regalos' : 'Abrir regalos';
+        btnOpenGifts.classList.toggle('bg-rose-500/30', giftsOpened);
+        btnOpenGifts.classList.toggle('border-rose-300', giftsOpened);
+      });
+
+      // Santa peeking
+      const btnSantaPeek = document.getElementById('btnSantaPeek');
+      const santaBtnLabel = document.getElementById('santaBtnLabel');
+      btnSantaPeek.addEventListener('click', () => {
+        santaPeeking = !santaPeeking;
+        santaClausGroup.classList.toggle('santa-peeking', santaPeeking);
+        santaBtnLabel.textContent = santaPeeking ? 'Esconder a Noel' : 'Papá Noel';
+        btnSantaPeek.classList.toggle('bg-emerald-500/30', santaPeeking);
+        btnSantaPeek.classList.toggle('border-emerald-300', santaPeeking);
+      });
+
+      // Flying Santa
+      const btnFlyingSanta = document.getElementById('btnFlyingSanta');
+      const flyingSantaBtnLabel = document.getElementById('flyingSantaBtnLabel');
+      btnFlyingSanta.addEventListener('click', () => {
+        santaFlying = !santaFlying;
+        flyingSantaSleighGroup.classList.toggle('sleigh-flying', santaFlying);
+        flyingSantaBtnLabel.textContent = santaFlying ? 'Aterrizar trineo' : 'Papá Noel volando';
+        btnFlyingSanta.classList.toggle('bg-amber-500/30', santaFlying);
+        btnFlyingSanta.classList.toggle('border-amber-300', santaFlying);
+        if (santaFlying) showToast('¡Jo, jo, jo! Papá Noel cruza el cielo en su trineo ✨');
+      });
+
+      // Wish train
+      const btnJorgeTrain = document.getElementById('btnJorgeTrain');
+      const jorgeTrainBtnLabel = document.getElementById('jorgeTrainBtnLabel');
+      const defaultWishes = ['✨ Paz', '❤️ Amor', '🌟 Salud', '🎉 Alegría', '🕊️ Esperanza', '🍀 Abundancia'];
+      let wishIdx = 0;
+      let wishTimer = null;
+
+      function releaseWish(customLabel) {
+        const label = customLabel || defaultWishes[wishIdx++ % defaultWishes.length];
+        const x = 160 + Math.random() * 280;
+        const y = 265;
+        const colors = ['#fbbf24', '#38bdf8', '#f43f5e', '#34d399', '#e879f9'];
+        const accent = colors[Math.floor(Math.random() * colors.length)];
+        const ns = 'http://www.w3.org/2000/svg';
+        const g = document.createElementNS(ns, 'g');
+        g.setAttribute('class', 'wish-orb-floating');
+        const halo = document.createElementNS(ns, 'circle');
+        halo.setAttribute('cx', x); halo.setAttribute('cy', y); halo.setAttribute('r', '18'); halo.setAttribute('fill', accent); halo.setAttribute('opacity', '0.28');
+        const w = Math.max(66, label.length * 6.8 + 18);
+        const rect = document.createElementNS(ns, 'rect');
+        rect.setAttribute('x', x - w / 2); rect.setAttribute('y', y - 11); rect.setAttribute('width', w); rect.setAttribute('height', '22'); rect.setAttribute('rx', '11'); rect.setAttribute('fill', 'rgba(15, 23, 42, 0.88)'); rect.setAttribute('stroke', accent); rect.setAttribute('stroke-width', '1.4');
+        const text = document.createElementNS(ns, 'text');
+        text.setAttribute('x', x); text.setAttribute('y', y + 3.5); text.setAttribute('text-anchor', 'middle'); text.setAttribute('fill', '#fef9c3'); text.setAttribute('font-family', 'Inter, sans-serif'); text.setAttribute('font-size', '10.5'); text.setAttribute('font-weight', '600'); text.textContent = label;
+        g.appendChild(halo); g.appendChild(rect); g.appendChild(text);
+        wishesSkyContainer.appendChild(g);
+        setTimeout(() => { if (g.parentNode) g.parentNode.removeChild(g); }, 4500);
+      }
+
+      function wishShower(customText) {
+        if (customText) {
+          releaseWish('✨ ' + customText);
+          resizeFw();
+          spawnBurst(fwCanvas.width * 0.5, fwCanvas.height * 0.25);
+          return;
+        }
+        releaseWish();
+        setTimeout(() => releaseWish(), 420);
+        setTimeout(() => releaseWish(), 840);
+      }
+
+      function syncTrainUI() {
+        jorgeWishTrainGroup.classList.toggle('train-running', jorgeTrainActive);
+        jorgeWishComposer.classList.toggle('hidden', !jorgeTrainActive);
+        jorgeTrainBtnLabel.textContent = jorgeTrainActive ? 'Detener tren de Jorge' : 'Tren de los deseos Jorge';
+        btnJorgeTrain.classList.toggle('ring-2', jorgeTrainActive);
+        btnJorgeTrain.classList.toggle('ring-amber-300/70', jorgeTrainActive);
+        clearInterval(wishTimer);
+        if (jorgeTrainActive) {
+          wishShower();
+          wishTimer = setInterval(() => { if (jorgeTrainActive) releaseWish(); }, 2600);
+        }
+      }
+
+      btnJorgeTrain.addEventListener('click', () => { jorgeTrainActive = !jorgeTrainActive; syncTrainUI(); });
+      jorgeWishTrainGroup.addEventListener('click', () => { if (jorgeTrainActive) wishShower(); });
+      sendCustomJorgeWishBtn.addEventListener('click', () => {
+        const val = customJorgeWishInput.value.trim();
+        if (!val) { wishShower(); return; }
+        wishShower(val);
+        customJorgeWishInput.value = '';
+        showToast('¡Deseo "' + val + '" lanzado desde el tren de Jorge!');
+      });
+      customJorgeWishInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); sendCustomJorgeWishBtn.click(); }
+      });
+      if (jorgeTrainActive) syncTrainUI();
+
+      // Electrical grid energized toggle
+      const btnGridEnergized = document.getElementById('btnGridEnergized');
+      const gridBtnLabel = document.getElementById('gridBtnLabel');
+      btnGridEnergized.addEventListener('click', () => {
+        gridEnergized = !gridEnergized;
+        if (powerLineGridGroup) {
+          powerLineGridGroup.classList.toggle('grid-energized', gridEnergized && recloserPhase !== 'open');
+        }
+        gridBtnLabel.textContent = gridEnergized ? 'Desenergizar red' : 'Red energizada';
+        btnGridEnergized.classList.toggle('bg-cyan-500/30', gridEnergized);
+        btnGridEnergized.classList.toggle('border-cyan-300', gridEnergized);
+        if (gridEnergized) showToast('¡Línea de media tensión energizada — Flujo activo! ⚡');
+      });
+
+      // Automatic Recloser ANSI 79 sequence
+      const btnRecloser = document.getElementById('btnRecloser');
+      const recloserBtnLabel = document.getElementById('recloserBtnLabel');
+      function applyRecloserPhase(phase) {
+        recloserPhase = phase;
+        const meta = {
+          closed: { label: 'CERRADO • OK', led: '#10b981', btn: 'Reconectador' },
+          open: { label: 'ABIERTO • 79', led: '#f43f5e', btn: 'Falla / Apertura' },
+          reclosing: { label: 'RECIERRE 1...', led: '#f59e0b', btn: 'Reconectando...' },
+        }[phase];
+        treeSvg.classList.toggle('recloser-dip', phase === 'open');
+        if (recloserPoleGroup) {
+          recloserPoleGroup.classList.toggle('recloser-open', phase === 'open');
+          recloserPoleGroup.classList.toggle('recloser-reclosing', phase === 'reclosing');
+        }
+        if (powerLineGridGroup) {
+          powerLineGridGroup.classList.toggle('grid-energized', gridEnergized && phase !== 'open');
+        }
+        if (recloserTankLed) recloserTankLed.setAttribute('fill', meta.led);
+        if (recloserBadgeDot) recloserBadgeDot.setAttribute('fill', meta.led);
+        if (recloserBadgeText) recloserBadgeText.textContent = meta.label;
+        recloserBtnLabel.textContent = meta.btn;
+      }
+      btnRecloser.addEventListener('click', () => {
+        if (recloserPhase !== 'closed') return;
+        applyRecloserPhase('open');
+        showToast('⚡ Falla transitoria detectada — Reconectador abierto (79)');
+        setTimeout(() => {
+          applyRecloserPhase('reclosing');
+          showToast('🔄 Ejecutando recierre automático (Intento 1)...');
+        }, 1200);
+        setTimeout(() => {
+          applyRecloserPhase('closed');
+          showToast('✅ Recierre exitoso — Servicio eléctrico restablecido');
+        }, 2500);
+      });
+
+      // ANSI Protection shield toggle
+      const btnProtections = document.getElementById('btnProtections');
+      const protectionsBtnLabel = document.getElementById('protectionsBtnLabel');
+      btnProtections.addEventListener('click', () => {
+        protectionActive = !protectionActive;
+        if (protectionShieldGroup) protectionShieldGroup.classList.toggle('protection-active', protectionActive);
+        protectionsBtnLabel.textContent = protectionActive ? 'Desarmar relés' : 'Protecciones';
+        btnProtections.classList.toggle('bg-teal-500/30', protectionActive);
+        btnProtections.classList.toggle('border-teal-300', protectionActive);
+        if (protectionActive) showToast('🛡️ Protecciones ANSI 50/51 • 51N • 79 armadas');
+      });
+
+      // Christmas music-box melody -> energize power grid at the end
+      const btnChristmasMusic = document.getElementById('btnChristmasMusic');
+      const musicBtnIcon = document.getElementById('musicBtnIcon');
+      const musicBtnLabel = document.getElementById('musicBtnLabel');
+      let musicPlaying = false;
+      let musicCtx = null;
+      let musicMaster = null;
+      let musicEndTimer = null;
+
+      function setMusicButtonState(playing) {
+        musicPlaying = playing;
+        musicBtnIcon.textContent = playing ? '🔇' : '🎵';
+        musicBtnLabel.textContent = playing
+          ? 'Detener sonido navideño'
+          : 'Sonido navideño';
+        btnChristmasMusic.classList.toggle('ring-2', playing);
+        btnChristmasMusic.classList.toggle('ring-amber-300/60', playing);
+      }
+
+      function stopChristmasMusic(silent) {
+        clearTimeout(musicEndTimer);
+        if (musicCtx && musicMaster) {
+          try {
+            musicMaster.gain.cancelScheduledValues(musicCtx.currentTime);
+            musicMaster.gain.setTargetAtTime(0.0001, musicCtx.currentTime, 0.04);
+          } catch {}
+          const old = musicCtx;
+          setTimeout(() => { old.close().catch(() => {}); }, 150);
+        }
+        musicCtx = null; musicMaster = null;
+        setMusicButtonState(false);
+        if (!silent) showToast('🔇 Sonido navideño detenido');
+      }
+
+      function playEnergizeFinale(ctx) {
+        const now = ctx.currentTime;
+        const m = ctx.createGain();
+        m.gain.setValueAtTime(0.28, now);
+        m.connect(ctx.destination);
+        const hum = ctx.createOscillator();
+        const hg = ctx.createGain();
+        hum.type = 'sine';
+        hum.frequency.setValueAtTime(100, now);
+        hum.frequency.exponentialRampToValueAtTime(200, now + 0.35);
+        hg.gain.setValueAtTime(0.0001, now);
+        hg.gain.linearRampToValueAtTime(0.22, now + 0.06);
+        hg.gain.exponentialRampToValueAtTime(0.0001, now + 0.75);
+        hum.connect(hg); hg.connect(m); hum.start(now); hum.stop(now + 0.8);
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+          const st = now + 0.06 + i * 0.065;
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(freq, st);
+          g.gain.setValueAtTime(0.0001, st);
+          g.gain.linearRampToValueAtTime(0.14, st + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, st + 0.85);
+          o.connect(g); g.connect(m); o.start(st); o.stop(st + 0.9);
+        });
+      }
+
+      btnChristmasMusic.addEventListener('click', () => {
+        if (musicPlaying) { stopChristmasMusic(false); return; }
+        const Ctor = window.AudioContext || window.webkitAudioContext;
+        if (!Ctor) { showToast('No se pudo reproducir el sonido en este navegador.'); return; }
+        try {
+          musicCtx = new Ctor();
+          if (musicCtx.state === 'suspended') musicCtx.resume().catch(() => {});
+          musicMaster = musicCtx.createGain();
+          musicMaster.gain.setValueAtTime(0.4, musicCtx.currentTime);
+          musicMaster.connect(musicCtx.destination);
+          const spb = 60 / MELODY_DATA.bpm;
+          let cursor = musicCtx.currentTime + 0.08;
+          for (const n of MELODY_DATA.notes) {
+            const dur = n.beats * spb;
+            if (n.freq > 0) {
+              const osc = musicCtx.createOscillator();
+              const g = musicCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(n.freq, cursor);
+              g.gain.setValueAtTime(0.0001, cursor);
+              g.gain.linearRampToValueAtTime(0.24, cursor + 0.015);
+              g.gain.exponentialRampToValueAtTime(0.0001, cursor + Math.max(dur * 1.15, 0.35));
+              osc.connect(g); g.connect(musicMaster); osc.start(cursor); osc.stop(cursor + Math.max(dur * 1.2, 0.4));
+              const ov = musicCtx.createOscillator();
+              const og = musicCtx.createGain();
+              ov.type = 'triangle';
+              ov.frequency.setValueAtTime(n.freq * 2, cursor);
+              og.gain.setValueAtTime(0.0001, cursor);
+              og.gain.linearRampToValueAtTime(0.06, cursor + 0.01);
+              og.gain.exponentialRampToValueAtTime(0.0001, cursor + Math.min(dur * 0.75, 0.45));
+              ov.connect(og); og.connect(musicMaster); ov.start(cursor); ov.stop(cursor + Math.min(dur * 0.85, 0.5));
+            }
+            cursor += dur;
+          }
+          const totalMs = Math.max(200, Math.round((cursor - musicCtx.currentTime) * 1000));
+          setMusicButtonState(true);
+          showToast('🎵 Sonido navideño — al final se energizará la red ⚡');
+          const activeCtx = musicCtx;
+          musicEndTimer = setTimeout(() => {
+            if (!musicPlaying || musicCtx !== activeCtx) return;
+            playEnergizeFinale(activeCtx);
+            gridEnergized = true;
+            applyRecloserPhase('closed');
+            gridBtnLabel.textContent = 'Desenergizar red';
+            btnGridEnergized.classList.add('bg-cyan-500/30', 'border-cyan-300');
+            showToast('🎄⚡ ¡Feliz Navidad! Red eléctrica energizada');
+            setMusicButtonState(false);
+            setTimeout(() => { activeCtx.close().catch(() => {}); }, 1200);
+            musicCtx = null; musicMaster = null;
+          }, totalMs);
+        } catch {
+          stopChristmasMusic(true);
+          showToast('No se pudo reproducir el sonido en este navegador.');
+        }
+      });
+
+      // Snow
+      const canvas = document.getElementById('snowCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0, height = 0, flakes = [];
+      const btnSnowToggle = document.getElementById('btnSnowToggle');
+      const snowBtnLabel = document.getElementById('snowBtnLabel');
+
+      function resizeAll() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        resizeFw();
+      }
+      function makeFlakes() {
+        const div = heavySnow ? 4500 : 14000;
+        const max = heavySnow ? 280 : 110;
+        const n = Math.min(Math.floor((width * height) / div), max);
+        flakes = Array.from({ length: n }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * (heavySnow ? 3.4 : 2.6) + 0.9,
+          sy: Math.random() * (heavySnow ? 2.1 : 0.9) + (heavySnow ? 0.9 : 0.35),
+          sx: (Math.random() - 0.5) * (heavySnow ? 1.1 : 0.4),
+          o: Math.random() * 0.65 + 0.3,
+          sw: Math.random() * Math.PI * 2,
+        }));
+      }
+      function loopSnow() {
+        ctx.clearRect(0, 0, width, height);
+        for (const f of flakes) {
+          f.sw += heavySnow ? 0.025 : 0.015;
+          f.y += f.sy;
+          f.x += f.sx + Math.sin(f.sw) * (heavySnow ? 0.65 : 0.3);
+          if (f.y > height + 5) { f.y = -5; f.x = Math.random() * width; }
+          if (f.x > width + 5) f.x = -5;
+          if (f.x < -5) f.x = width + 5;
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255,255,255,' + f.o + ')'; ctx.fill();
+        }
+        requestAnimationFrame(loopSnow);
+      }
+
+      btnSnowToggle.addEventListener('click', () => {
+        heavySnow = !heavySnow;
+        makeFlakes();
+        snowBtnLabel.textContent = heavySnow ? 'Nieve suave' : 'Más nieve';
+        btnSnowToggle.classList.toggle('bg-sky-500/30', heavySnow);
+        btnSnowToggle.classList.toggle('border-sky-300', heavySnow);
+      });
+
+      window.addEventListener('resize', () => { resizeAll(); makeFlakes(); });
+      resizeAll();
+      makeFlakes();
+      loopSnow();
+    });
+  </script>
+</body>
+</html>
